@@ -1,0 +1,7 @@
+# Phase 1: running the tests
+pytest
+
+# Phase 2: the web server (installing early is harmless)
+fastapi
+uvicorn[standard]
+httpx
