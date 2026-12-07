@@ -1,0 +1,292 @@
+/* ---------- Colors used everywhere (change them here) ---------- */
+:root {
+  --chalk: #f4f2ea;                      /* white chalk */
+  --chalk-faded: rgba(244, 242, 234, 0.65);
+  --chalk-yellow: #f7e68c;
+  --chalk-pink: #f5a9b8;
+  --board: #2f5d3c;                      /* chalkboard green */
+  --board-dark: #244a30;
+  --wood: #7a4a25;                       /* brown frame */
+  --wood-dark: #553217;
+  --wall: #d9cdb6;                       /* the wall behind the board */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px 56px;
+  background: var(--wall);
+  color: var(--chalk);
+  font-family: "Patrick Hand", "Comic Sans MS", cursive;
+  font-size: 22px;
+}
+
+/* ---------- The board: green, with a brown wooden frame ---------- */
+.board {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  min-height: 620px;
+  padding: 28px 40px 48px;
+  /* the soft lighter patches look like old chalk smudges */
+  background:
+    radial-gradient(ellipse at 25% 25%, rgba(255, 255, 255, 0.06), transparent 55%),
+    radial-gradient(ellipse at 75% 80%, rgba(255, 255, 255, 0.04), transparent 50%),
+    var(--board);
+  border: 20px solid var(--wood);
+  border-radius: 8px;
+  box-shadow:
+    inset 0 0 50px rgba(0, 0, 0, 0.45),   /* darker near the edges */
+    0 0 0 4px var(--wood-dark),           /* dark outer edge of the frame */
+    0 14px 30px rgba(0, 0, 0, 0.35);      /* shadow on the wall */
+  text-align: center;
+  /* a faint glow makes text look dusty, like chalk */
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.4);
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 2.6em;
+  letter-spacing: 0.06em;
+  font-weight: normal;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-weight: normal;
+  font-size: 1.4em;
+}
+
+.tagline {
+  color: var(--chalk-faded);
+  margin-top: 0;
+}
+
+/* ---------- Inputs and buttons, drawn in chalk ---------- */
+input,
+select,
+button {
+  font: inherit;
+  color: var(--chalk);
+}
+
+input {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--chalk-faded);
+  padding: 4px 8px;
+  outline: none;
+  text-align: center;
+}
+
+input:focus {
+  border-bottom-color: var(--chalk-yellow);
+}
+
+select {
+  background: var(--board-dark);
+  border: 2px solid var(--chalk-faded);
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+button {
+  background: transparent;
+  border: 2px solid var(--chalk);
+  border-radius: 12px;
+  padding: 6px 22px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button:hover,
+button:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+.small-button {
+  font-size: 0.75em;
+  padding: 2px 14px;
+  border-color: var(--chalk-faded);
+  color: var(--chalk-faded);
+}
+
+/* ---------- Home screen ---------- */
+.name-label input {
+  width: 260px;
+  margin-left: 8px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.card {
+  flex: 1;
+  min-width: 240px;
+  padding: 18px;
+  border: 2px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+}
+
+.code-input {
+  width: 110px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* ---------- Messages ---------- */
+.message {
+  min-height: 1.4em;
+  color: var(--chalk-yellow);
+}
+
+.big-code {
+  font-size: 4em;
+  letter-spacing: 0.3em;
+  margin: 8px 0;
+}
+
+/* ---------- Race screen ---------- */
+.scoreboard {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--chalk-faded);
+  font-size: 1.15em;
+}
+
+.round-label {
+  color: var(--chalk-faded);
+  font-size: 0.85em;
+}
+
+.you {
+  color: var(--chalk-yellow);
+}
+
+.prompt {
+  margin: 20px 0 0;
+  font-size: 1.1em;
+}
+
+.integral {
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.9em;
+}
+
+.answer-form {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.answer-form input {
+  width: 100%;
+  max-width: 420px;
+  font-size: 1.15em;
+}
+
+.last-point {
+  color: var(--chalk-faded);
+  min-height: 1.4em;
+}
+
+.help {
+  margin-top: 18px;
+  color: var(--chalk-faded);
+  font-size: 0.85em;
+}
+
+.help summary {
+  cursor: pointer;
+}
+
+code {
+  font-family: inherit;
+  color: var(--chalk);
+  border-bottom: 1px dashed var(--chalk-faded);
+}
+
+/* ---------- Results screen ---------- */
+.winner-text {
+  font-size: 2.4em;
+  margin-top: 60px;
+  color: var(--chalk-yellow);
+}
+
+.final-score {
+  font-size: 1.6em;
+}
+
+/* ---------- Chalk tray decoration along the bottom ---------- */
+.tray {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -34px;           /* sits on top of the bottom of the frame */
+  height: 14px;
+  background: var(--wood-dark);
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.35);
+}
+
+.chalk,
+.eraser {
+  position: absolute;
+  bottom: 12px;
+  border-radius: 4px;
+}
+
+.chalk {
+  left: 12%;
+  width: 46px;
+  height: 9px;
+  background: var(--chalk);
+}
+
+.chalk-yellow {
+  left: 20%;
+  width: 34px;
+  background: var(--chalk-yellow);
+}
+
+.eraser {
+  right: 12%;
+  width: 70px;
+  height: 18px;
+  background: linear-gradient(#3a3a3a 0 55%, #c9b08a 55%);
+}
+
+/* ---------- Small screens (phones) ---------- */
+@media (max-width: 600px) {
+  body {
+    font-size: 18px;
+    padding: 12px 8px 48px;
+  }
+
+  .board {
+    border-width: 12px;
+    padding: 20px 16px 40px;
+  }
+
+  .integral {
+    font-size: 1.4em;
+  }
+}

@@ -1,11 +1,8 @@
 """The rules of one match: two players race, first to `target_score` wins.
 
-YOU WRITE THIS FILE. Spec: tests/test_match.py
-Run:  pytest tests/test_match.py -x
-
-This class knows nothing about terminals or websites. Phase 1's terminal game
-and Phase 2's web server both use it unchanged. Keeping the rules separate
-from the screen is the most important design idea in the project.
+This class knows nothing about terminals or websites. The terminal game and
+the web server both use it unchanged. Keeping the rules separate from the
+screen is the most important design idea in the project.
 
 How a match flows:
     match = Match(["ana", "ben"], target_score=3, problems=deck)
@@ -26,44 +23,59 @@ MATCH_OVER = "match_over"  # submit() returns this once the match has ended
 
 class Match:
     def __init__(self, players, target_score, problems):
-        """Set up a match.
+        # Exactly two players, both with a name, and not the same name.
+        if len(players) != 2:
+            raise ValueError("A match needs exactly 2 players")
+        if players[0] == "" or players[1] == "":
+            raise ValueError("Players need names")
+        if players[0] == players[1]:
+            raise ValueError("Players need different names")
 
-        Raise ValueError when:
-          - players is not exactly 2 names, a name is empty, or both names are the same
-          - target_score is not an int from MIN_TARGET to MAX_TARGET
-          - there are fewer problems than the longest possible match needs
-            (think: with first-to-3, how many rounds can a match last at most?)
+        # target_score must be a whole number from 1 to 10.
+        # (bool is checked because Python treats True as the int 1.)
+        if isinstance(target_score, bool) or not isinstance(target_score, int):
+            raise ValueError("The target score must be a whole number")
+        if target_score < MIN_TARGET or target_score > MAX_TARGET:
+            raise ValueError(f"The target score must be {MIN_TARGET} to {MAX_TARGET}")
 
-        Attributes the tests read:
-          self.players       the two names
-          self.target_score
-          self.scores        dict: name -> points, both starting at 0
-          self.round_number  starts at 1
-          self.winner        None until someone wins
-        """
-        # TODO
-        raise NotImplementedError
+        # Longest possible match: both players reach target - 1,
+        # then one more round decides it. First to 3 -> at most 5 rounds.
+        longest_match = 2 * target_score - 1
+        if len(problems) < longest_match:
+            raise ValueError("Not enough problems for this match")
+
+        self.players = list(players)
+        self.target_score = target_score
+        self.problems = list(problems)
+        self.scores = {players[0]: 0, players[1]: 0}
+        self.round_number = 1
+        self.winner = None
 
     def current_problem(self):
-        """Return the problem being raced right now, or None if the match is over."""
-        # TODO
-        raise NotImplementedError
+        """The problem being raced right now, or None if the match is over."""
+        if self.is_over():
+            return None
+        # round 1 uses problems[0], round 2 uses problems[1], ...
+        return self.problems[self.round_number - 1]
 
     def is_over(self):
-        """True once a player has reached target_score."""
-        # TODO
-        raise NotImplementedError
+        return self.winner is not None
 
     def submit(self, player, answer_text):
-        """A player sends an answer for the current problem.
+        """A player sends an answer. Returns CORRECT, INCORRECT, INVALID or MATCH_OVER."""
+        if player not in self.scores:
+            raise ValueError(f"Unknown player: {player}")
+        if self.is_over():
+            return MATCH_OVER
 
-        - unknown player         -> raise ValueError
-        - match already over     -> return MATCH_OVER
-        - otherwise grade it with check_answer(answer_text, problem["value"])
-          and return the result (CORRECT / INCORRECT / INVALID).
-          On CORRECT: give that player a point. If that makes them reach
-          target_score, set self.winner. If not, move on to the next problem
-          and add 1 to round_number.
-        """
-        # TODO
-        raise NotImplementedError
+        problem = self.current_problem()
+        result = check_answer(answer_text, problem["value"])
+
+        if result == CORRECT:
+            self.scores[player] += 1
+            if self.scores[player] == self.target_score:
+                self.winner = player
+            else:
+                self.round_number += 1
+
+        return result

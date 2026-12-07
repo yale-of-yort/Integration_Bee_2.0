@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integral Rush: race a friend to solve Calc 2 integrals</title>
+  <meta name="description" content="Integral Rush is a free two-player online game: race a friend to solve the same Calc 2 definite integral. First to the target score wins.">
+
+  <!-- KaTeX turns LaTeX like \int_0^1 x\,dx into real math on the page -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <!-- A handwritten font, so the text looks like chalk writing -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
+
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <main class="board">
+    <h1>Integral Rush</h1>
+
+    <!-- Screen 1: home -->
+    <section id="home" class="screen">
+      <p class="tagline">Two players. One integral. First to solve it scores.</p>
+
+      <label class="name-label">
+        Your name
+        <input id="name-input" maxlength="20" autocomplete="off">
+      </label>
+
+      <div class="cards">
+        <div class="card">
+          <h2>Start a room</h2>
+          <label>
+            First to
+            <select id="target-select">
+              <option>1</option><option>2</option><option selected>3</option>
+              <option>4</option><option>5</option><option>6</option>
+              <option>7</option><option>8</option><option>9</option><option>10</option>
+            </select>
+            points
+          </label>
+          <button id="create-button">Create room</button>
+        </div>
+
+        <div class="card">
+          <h2>Join a room</h2>
+          <label>
+            Room code
+            <input id="code-input" maxlength="4" autocomplete="off" class="code-input">
+          </label>
+          <button id="join-button">Join</button>
+        </div>
+      </div>
+
+      <p id="home-message" class="message" role="status"></p>
+    </section>
+
+    <!-- Screen 2: waiting for the second player -->
+    <section id="waiting" class="screen" hidden>
+      <h2>Your room code</h2>
+      <p id="room-code" class="big-code"></p>
+      <p>Send this code to your opponent. The race starts as soon as they join.</p>
+      <button class="home-button">Cancel</button>
+    </section>
+
+    <!-- Screen 3: the race -->
+    <section id="race" class="screen" hidden>
+      <div class="scoreboard">
+        <span id="score-left"></span>
+        <span id="round-label" class="round-label"></span>
+        <span id="score-right"></span>
+      </div>
+
+      <p id="prompt" class="prompt"></p>
+      <div id="integral" class="integral"></div>
+
+      <form id="answer-form" class="answer-form">
+        <input id="answer-input" autocomplete="off" placeholder="your exact answer">
+        <button>Submit</button>
+      </form>
+      <p id="feedback" class="message" role="status"></p>
+      <p id="last-point" class="last-point"></p>
+
+      <details class="help">
+        <summary>How to type answers</summary>
+        <p>Exact answers only, no decimals. Examples:
+          <code>pi/4</code> &nbsp; <code>sqrt(3)/2</code> &nbsp; <code>ln(2)</code> &nbsp;
+          <code>e^2</code> &nbsp; <code>2*pi</code> &nbsp; <code>(e^pi + 1)/2</code></p>
+        <p>You can use: <code>pi e sqrt ln exp sin cos tan sec csc cot arctan arcsin arccos</code></p>
+      </details>
+
+      <button class="home-button small-button">Leave match</button>
+    </section>
+
+    <!-- Screen 4: results -->
+    <section id="results" class="screen" hidden>
+      <h2 id="winner-text" class="winner-text"></h2>
+      <p id="final-score" class="final-score"></p>
+      <button class="home-button">Back to home</button>
+    </section>
+
+    <!-- Decoration: the chalk tray along the bottom of the board -->
+    <div class="tray" aria-hidden="true">
+      <span class="chalk"></span>
+      <span class="chalk chalk-yellow"></span>
+      <span class="eraser"></span>
+    </div>
+  </main>
+</body>
+</html>

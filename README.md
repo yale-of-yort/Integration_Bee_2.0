@@ -1,25 +1,25 @@
 # Integral Rush
 
-A two-player online race to solve Calc 2 definite integrals. First to N correct answers wins.
+A two-player online race to solve Calc 2 definite integrals on a chalkboard. First to N correct answers wins.
 
-**Start with [ROADMAP.md](ROADMAP.md).** It explains the plan, the tools, and what to do next.
+**Start with [ROADMAP.md](ROADMAP.md).** It explains how to run the game, how the code fits together, and what's next.
+
+## Quick start
+
+```
+.venv\Scripts\python -m uvicorn server.main:app --reload
+```
+
+Then open http://localhost:8000 in two browser tabs.
 
 ## Project layout
 
 ```
-data/integrals.json        81 Calc 2 problems with checked exact answers
-game/checker.py            Phase 1: read and grade typed answers      (you write)
-game/problems.py           Phase 1: load and shuffle problems         (you write)
-game/match.py              Phase 1: scores, rounds, the winner        (you write)
-play_terminal.py           Phase 1: play in the terminal              (you write)
-tests/                     the spec for each file above
-tests/stretch/             bonus tests, run only when you ask for them
+data/integrals.json   81 Calc 2 problems with checked exact answers
+game/                 the rules, in plain Python (checker, problems, match)
+server/               the web server (rooms, WebSocket messages)
+static/               the chalkboard web page (HTML, CSS, JS)
+play_terminal.py      play on one keyboard in the terminal
+tests/                what each file promises to do (run: python -m pytest)
+tests/stretch/        bonus tests for typing shorthand like 2pi
 ```
-
-## Run the tests
-
-```
-.venv\Scripts\python -m pytest tests/test_checker.py -x
-```
-
-Swap in `test_problems.py`, `test_match.py`, or `test_dataset.py`, or leave the file off to run everything.

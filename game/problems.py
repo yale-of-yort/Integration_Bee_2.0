@@ -1,15 +1,12 @@
 """Loads the integral dataset and deals problems out for a match.
 
-YOU WRITE THIS FILE. Spec: tests/test_problems.py
-Run:  pytest tests/test_problems.py -x
-
 A problem is a dict like this (see data/integrals.json):
     {
       "id": "ibp-01",
       "topic": "integration by parts",
       "difficulty": 1,                       # 1 = warm-up, 2 = standard, 3 = hard
-      "prompt": "Evaluate the integral.",    # shown above the math (web, Phase 3)
-      "latex": "\\int_{0}^{\\pi} x\\sin x\\,dx",   # math for the web page ("" for word problems)
+      "prompt": "Evaluate the integral.",    # shown above the math on the web page
+      "latex": "\\int_{0}^{\\pi} x\\sin x\\,dx",   # the math, for the web page ("" for word problems)
       "text": "integral from 0 to pi of x*sin(x) dx",  # plain version for the terminal
       "answer": "pi",                        # an exact answer the checker can read
       "answer_latex": "\\pi",                # pretty answer, shown after the round
@@ -21,6 +18,7 @@ import json
 import random
 from pathlib import Path
 
+# data/integrals.json, found relative to this file so it works from any folder.
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "integrals.json"
 
 REQUIRED_KEYS = ("id", "topic", "difficulty", "prompt", "latex", "text",
@@ -28,33 +26,46 @@ REQUIRED_KEYS = ("id", "topic", "difficulty", "prompt", "latex", "text",
 
 
 def load_problems(path=DATA_FILE):
-    """Read the JSON file at `path` and return the list of problem dicts.
+    """Read the JSON file and return the list of problem dicts.
 
-    Raise ValueError if any problem is missing one of REQUIRED_KEYS
-    (say which id/key in the message) or if two problems share an id.
-    Open the file with encoding="utf-8".
+    Raises ValueError if a problem is missing a key or two problems share an id.
     """
-    # TODO
-    raise NotImplementedError
+    with open(path, encoding="utf-8") as file:
+        problems = json.load(file)
+
+    seen_ids = set()
+    for problem in problems:
+        for key in REQUIRED_KEYS:
+            if key not in problem:
+                raise ValueError(f"Problem {problem.get('id')} is missing '{key}'")
+        if problem["id"] in seen_ids:
+            raise ValueError(f"Two problems have the id {problem['id']}")
+        seen_ids.add(problem["id"])
+
+    return problems
 
 
 def filter_problems(problems, topics=None, max_difficulty=None):
-    """Return a NEW list with only the problems that match.
+    """Return a new list with only the problems that match.
 
     topics:          None means any topic; otherwise a list like ["arc length"]
     max_difficulty:  None means any; otherwise keep difficulty <= max_difficulty
-    The original list must not change.
     """
-    # TODO
-    raise NotImplementedError
+    kept = []
+    for problem in problems:
+        if topics is not None and problem["topic"] not in topics:
+            continue
+        if max_difficulty is not None and problem["difficulty"] > max_difficulty:
+            continue
+        kept.append(problem)
+    return kept
 
 
 def make_deck(problems, seed=None):
-    """Return a shuffled COPY of `problems` (the original list keeps its order).
+    """Return a shuffled copy of the problems. The original list is not changed.
 
-    Use random.Random(seed) so that the same seed always gives the same order.
-    That makes the tests repeatable, and later lets two players see the same
-    problems in the same order.
+    The same seed always gives the same order, which keeps tests repeatable.
     """
-    # TODO
-    raise NotImplementedError
+    deck = list(problems)  # list(...) makes a copy
+    random.Random(seed).shuffle(deck)
+    return deck
