@@ -1,4 +1,4 @@
-# Integral Rush
+# Integration Bee
 
 A two-player online race to solve Calc 2 definite integrals on a chalkboard. First to N correct answers wins.
 
